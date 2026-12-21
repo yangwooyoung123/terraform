@@ -46,13 +46,13 @@ resource "aws_vpc_security_group_egress_rule" "allow_all" {
 # [참고] https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance
 
 resource "aws_instance" "myinstance" {
-  ami           = "ami-03a112ae6a20795ec"
-  instance_type = "t3.micro"
-  vpc_security_group_ids = [ aws_security_group.mysg.id ]
-  key_name = "my-keypair"
+  ami                    = "ami-03a112ae6a20795ec"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.mysg.id]
+  key_name               = "my-keypair"
 
   user_data_replace_on_change = true
-  user_data = <<-EOF
+  user_data                   = <<-EOF
     #!/bin/bash
     apt update
     apt install -y apache2
