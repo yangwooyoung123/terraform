@@ -37,6 +37,7 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_traffic_ipv4" {
   ip_protocol       = "-1" # 모든 트래픽
 }
 
+
 # 2. 인스턴스 생성
 #   + myVPC/myPubSN
 #   + 보안 그룹 연결
@@ -59,11 +60,16 @@ data "aws_ami" "myAMI" {
   owners = ["137112412989"] # AMI -> 소유자 계정
 }
 
+resource "aws_key_pair" "myKeypair2" {
+  key_name   = "mykeypair2"
+  public_key = file("~/.ssh/id_rsa.pub")
+}
+
 resource "aws_instance" "myPubEC2" {
   ami                    = data.aws_ami.myAMI.id
   instance_type          = "t3.micro"
   subnet_id              = aws_subnet.myPubSN.id
-  key_name               = "my-keypair"
+  key_name               = aws_key_pair.myKeypair2.key_name
   vpc_security_group_ids = [aws_security_group.mySG.id]
 
   user_data_replace_on_change = true
