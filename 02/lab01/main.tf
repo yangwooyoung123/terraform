@@ -65,7 +65,7 @@ resource "aws_route_table" "myPubRT" {
 }
 # 서브넷과 라우팅 테이블은 연결
 # [참고] https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route_table_association
-resource "aws_route_table_association" "example" {
+resource "aws_route_table_association" "myPubRTassoc" {
   subnet_id      = aws_subnet.myPubSN.id
   route_table_id = aws_route_table.myPubRT.id
 }
