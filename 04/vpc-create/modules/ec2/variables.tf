@@ -13,5 +13,5 @@ variable "subnet_id" {
 }
 
 variable "ec2_tag" {
-  default = { Name = "myEC2"}
+  default = { Name = "myEC2" }
 }

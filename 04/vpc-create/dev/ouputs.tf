@@ -2,7 +2,7 @@ output "vpc_id" {
   value = module.moduleVPC.vpc_id
 }
 
-output "subent_id" {
+output "subnet_id" {
   value = module.moduleVPC.subnet_id
 }
 

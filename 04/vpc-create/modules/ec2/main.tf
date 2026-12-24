@@ -42,7 +42,7 @@ data "aws_ami" "myAMI" {
   most_recent = true
 
   filter {
-    name   = "name"
+    name = "name"
     # al2023-ami-2023.12.20261219.0-kernel-6.18-x86_64
     values = ["al2023-ami-2023.*.0-kernel-6.18-x86_64"]
   }
@@ -56,11 +56,11 @@ data "aws_ami" "myAMI" {
 }
 
 resource "aws_instance" "myEC2" {
-  ami           = data.aws_ami.myAMI.id
-  instance_type = "t3.micro"
-  subnet_id   = var.subnet_id
-  key_name = "my-keypair"
-  user_data = file("user_data.sh") #/vpc-create/dev/user_data.sh 파일이 여기에 존재해야함 ec2 폴더 내에 생성하면 에러!
-  vpc_security_group_ids = [ aws_security_group.mySG.id ]
-  tags = var.ec2_tag
+  ami                    = data.aws_ami.myAMI.id
+  instance_type          = "t3.micro"
+  subnet_id              = var.subnet_id
+  key_name               = "my-keypair"
+  user_data              = file("user_data.sh") #/vpc-create/dev/user_data.sh 파일이 여기에 존재해야함 ec2 폴더 내에 생성하면 에러!
+  vpc_security_group_ids = [aws_security_group.mySG.id]
+  tags                   = var.ec2_tag
 }
