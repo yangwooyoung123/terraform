@@ -112,7 +112,7 @@ resource "aws_launch_template" "myLT" {
   instance_type          = "t3.micro"
   key_name               = "mykeypair"
   vpc_security_group_ids = [aws_security_group.myEC2SG.id]
-  user_data              = filebase64("user_data.sh")
+  user_data              = filebase64("${path.root}/user_data.sh")
 }
 
 # 8) Auto Scaling Group 생성 - Private Subnet 1, 2번에 EC2 2대, Target Group 연결
